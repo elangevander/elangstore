@@ -50,7 +50,7 @@ use Symfony\Component\Console\Input\Input;
                         [
                             'class' => 'form-control',
                             'type' => 'text',
-                            'placeholder' => 'Masukan Deskripsi Toko',
+                            'placeholder' => 'Berikan Deskripsi Toko',
                         ]
                     )
                     ?>
