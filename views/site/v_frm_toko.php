@@ -36,7 +36,7 @@ use Symfony\Component\Console\Input\Input;
                         [
                             'class' => 'form-control',
                             'type' => 'text',
-                            'placeholder' => 'Masukan Alamat Toko',
+                            'placeholder' => 'Tuliskan Alamat Toko',
                         ]
                     )
                     ?>
