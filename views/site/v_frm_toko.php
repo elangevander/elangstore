@@ -4,6 +4,8 @@ use yii\helpers\Html;
 use Symfony\Component\Console\Input\Input;
 
 
+
+
 ?>
 
 <h1>
@@ -83,7 +85,17 @@ use Symfony\Component\Console\Input\Input;
                     )
                     ?>
                 </div>
-                <input class="btn-success" type="button" onclick="Toko_Submit();" value="Submit Toko">
+                <?php
+                    echo Html::textInput(
+                        'buttonToko',
+                        ($isToko == true ? 'Edit Toko' : 'Create Toko'),
+                        [
+                            'class' => 'btn-success',
+                            'type' => 'button',
+                            'onclick' => ''
+                        ]
+                    )
+                    ?>
             </div>
         </div>
     </div>

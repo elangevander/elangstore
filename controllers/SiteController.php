@@ -161,9 +161,9 @@ class SiteController extends Controller
         $user = new User();
         $user['Username'] = $username;
         $user['Password'] = md5($password);
-        $user['Name'] = "Tes";
-        $user['Alamat'] = "Tes";
-        $user['Email'] = "Tes@gmail.com";
+        $user['Name'] = "Nama";
+        $user['Alamat'] = "Alamat";
+        $user['Email'] = "Email";
         $user['TipeUser'] = 2;
         
         $user->save();
