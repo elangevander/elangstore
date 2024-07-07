@@ -157,14 +157,18 @@ class SiteController extends Controller
     {
         $username = yii::$app->request->post('username');
         $password = yii::$app->request->post('password');
+        $name = yii::$app->request->post('name');
+        $email = yii::$app->request->post('email');
+        $alamat = yii::$app->request->post('alamat');
+        $tipeuser = yii::$app->request->post('tipeUser');
         
         $user = new User();
         $user['Username'] = $username;
         $user['Password'] = md5($password);
-        $user['Name'] = "Nama";
-        $user['Alamat'] = "Alamat";
-        $user['Email'] = "Email";
-        $user['TipeUser'] = 2;
+        $user['Name'] = $name;
+        $user['Alamat'] = $alamat;
+        $user['Email'] = $email;
+        $user['TipeUser'] = $tipeuser;
         
         $user->save();
 
