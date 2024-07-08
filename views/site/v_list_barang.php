@@ -1,6 +1,8 @@
 <?php
 
 use yii\helpers\Html;
+
+
 ?>
 <br>
 <div class="text-center">
@@ -19,7 +21,7 @@ use yii\helpers\Html;
                     -1
                 );
                 ?>
-            </div>
+            
 
 
             <div class="TabelView">
@@ -85,7 +87,7 @@ use yii\helpers\Html;
 <div class="container">
     <div class="row justify-content-md-center">
         <div class="col col-lg-12">
-            <table id="tblListBarang">
+            <table id="tblListBarang" class="cell-border hover compact row-border stripe order-column">
                 <thead>
                     <th>Kategori</th>
                     <th>Merk</th>
@@ -125,7 +127,7 @@ use yii\helpers\Html;
                     idkategori: $("select[name='cbKategori'] :selected").val(),
                     idmerk: $("select[name='cbMerek'] :selected").val(),
                     nama: $("input[name='edNamaBarang'] ").val(),
-                    deskripsi: $("input[name='edDeskripsi'] ").val(),
+                    deskripsi: $("textarea[name='edDeskripsi'] ").val(),
                     harga: $("input[name='edHarga'] ").val(),
                     stock: $("input[name='edStock'] ").val(),
                 }
@@ -166,11 +168,11 @@ use yii\helpers\Html;
                     function(index, value) {
                         var row = $("<tr>");
                         var column = $("<td>");
-                        $(column).text(value.kategori);
+                        $(column).text(value.idKategori);
                         $(column).appendTo(row);
 
                         var column = $("<td>");
-                        $(column).text(value.merk);
+                        $(column).text(value.idmerk);
                         $(column).appendTo(row);
 
                         var column = $("<td>");
@@ -247,7 +249,7 @@ use yii\helpers\Html;
                 $("#frmBarang select[name='cbKategori']").val(data.dataBarang.idKategori);
                 $("#frmBarang select[name='cbMerek']").val(data.dataBarang.idmerk);
                 $("#frmBarang input[name='edNamaBarang']").val(data.dataBarang.nama);
-                $("#frmBarang input[name='edDeskripsi']").val(data.dataBarang.deskripsi);
+                $("#frmBarang textarea[name='edDeskripsi']").val(data.dataBarang.deskripsi);
                 $("#frmBarang input[name='edStock']").val(data.dataBarang.stock);
                 $("#frmBarang input[name='edHarga']").val(data.dataBarang.harga);
             }

@@ -23,6 +23,8 @@ use app\models\Merk;
 use app\models\Produsen;
 use mysqli_sql_exception;
 
+use function Psy\debug;
+
 class SiteController extends Controller
 {
     /**
@@ -374,6 +376,9 @@ class SiteController extends Controller
     private function BarangList()
     {
         $listBarang = Barang::find()->all();
+        
+        // $kategori = Kategori::findOne(1);
+        // $listBarang["idKategori"] = $kategori["nama"];
 
         return Json::encode(
             array(
