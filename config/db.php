@@ -5,10 +5,11 @@ return [
     'dsn' => 'mysql:host=localhost;dbname=tokoelang',
     'username' => 'root',
     'password' => '@Elangdara123',
+    'enableSchemaCache' => true,
     'charset' => 'utf8',
 
     // Schema cache options (for production environment)
-    //'enableSchemaCache' => true,
+
     //'schemaCacheDuration' => 60,
     //'schemaCache' => 'cache',
 ];

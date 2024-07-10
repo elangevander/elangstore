@@ -377,8 +377,27 @@ class SiteController extends Controller
     {
         $listBarang = Barang::find()->all();
         
-        // $kategori = Kategori::findOne(1);
-        // $listBarang["idKategori"] = $kategori["nama"];
+        // foreach($listBarang as $itemBarang)
+        // {
+        //     $kategori = Kategori::findOne($itemBarang['idKategori']);
+        //     $itemBarang['idKategori'] = $kategori['nama'];
+
+        //     $merk = Merk::findOne($itemBarang['idmerk']);
+        //     $itemBarang['idmerk'] = $merk['nama'];
+        // }
+        $listBarang = Yii::$app->db->createCommand(
+            "select
+                barang.*,
+                kategori.nama as nama_kategori,
+                merk.nama as nama_merk
+            from
+                barang
+                inner join kategori on barang.idKategori = kategori.ID
+                inner join merk on barang.idmerk = merk.id",
+            array(              
+            )            
+        )
+        ->queryAll();
 
         return Json::encode(
             array(

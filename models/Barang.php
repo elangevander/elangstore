@@ -53,4 +53,24 @@ class Barang extends \yii\db\ActiveRecord
             'idmerk' => 'Idmerk',
         ];
     }
+
+    /**
+     * Melakukan pencarian field nama berdasarkan strKataCari.
+     * 
+     * Pencarian menggunakan format 
+     */
+    public static function Cari($strKataCari)
+    {
+        $hasil = Barang::find()
+        ->where(
+            "nama like :filter",
+            array(
+                ":filter" => "%" . $strKataCari . "%",
+            )
+        )
+        ->orderBy("nama")
+        ->all();
+
+        return $hasil;
+    }
 }

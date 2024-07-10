@@ -168,11 +168,11 @@ use yii\helpers\Html;
                     function(index, value) {
                         var row = $("<tr>");
                         var column = $("<td>");
-                        $(column).text(value.idKategori);
+                        $(column).text(value.nama_kategori);
                         $(column).appendTo(row);
 
                         var column = $("<td>");
-                        $(column).text(value.idmerk);
+                        $(column).text(value.nama_merk);
                         $(column).appendTo(row);
 
                         var column = $("<td>");
