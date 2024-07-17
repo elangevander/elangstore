@@ -1,6 +1,9 @@
 <?php
 
 namespace app\controllers;
+use Yii;
+use yii\helpers\Json;
+use app\models\Barang;
 
 use Yii;
 use yii\helpers\Json;
@@ -33,5 +36,5 @@ class KonsumenController extends \yii\web\Controller
             );
 
     }
-
 }
+    
