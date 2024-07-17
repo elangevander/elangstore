@@ -61,15 +61,40 @@ class Barang extends \yii\db\ActiveRecord
      */
     public static function Cari($strKataCari)
     {
-        $hasil = Barang::find()
-        ->where(
-            "nama like :filter",
-            array(
-                ":filter" => "%" . $strKataCari . "%",
-            )
-        )
-        ->orderBy("nama")
-        ->all();
+        // $hasil = Barang::find()
+        // ->where(
+        //     "nama like :filter OR
+        //     deskripsi like :filter2",
+        //     array(
+        //         ":filter" => "%" . $strKataCari . "%",
+        //         ":filter2" => "%" . $strKataCari . "%",
+        //     )
+        // )
+        // ->orderBy("nama")
+        // ->all();
+
+        $hasil = Yii::$app->db->createCommand(
+          "select
+            barang.*,
+            Merk.nama as nama_merk,
+            Kategori.nama as nama_kategori
+          from
+            barang
+            inner join Merk on Merk.id = barang.idmerk
+            inner join Kategori on Kategori.ID = barang.idKategori
+          where
+            barang.nama like :filter1 OR
+            barang.deskripsi like :filter OR
+            Merk.nama like :filter2 OR
+            Kategori.nama like :filter3
+          ",
+          array(
+            ":filter" => "%$strKataCari%",
+            ":filter1" => "%$strKataCari%",
+            ":filter2" => "%$strKataCari%",
+            ":filter3" => "%$strKataCari%",
+          )
+        )->queryAll();
 
         return $hasil;
     }
