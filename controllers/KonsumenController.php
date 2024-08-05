@@ -4,10 +4,9 @@ namespace app\controllers;
 use Yii;
 use yii\helpers\Json;
 use app\models\Barang;
-
-use Yii;
-use yii\helpers\Json;
-use app\models\Barang;
+use app\models\Kategori;
+use app\models\Produsen;
+use app\models\Merk;
 
 class KonsumenController extends \yii\web\Controller
 {
@@ -19,8 +18,11 @@ class KonsumenController extends \yii\web\Controller
     public function actionCariBarang()
     {
         $strSearchKeyword = Yii::$app->request->get("keyword");
+        $intidProdusen = Yii::$app->request->get("idprodusen");
+        $intidMerk = Yii::$app->request->get("idmerk");
+        $intidKategori = Yii::$app->request->get("idkategori");
 
-        $hasilPencarian = Barang::Cari($strSearchKeyword);
+        $hasilPencarian = Barang::Cari($strSearchKeyword, $intidProdusen, $intidMerk, $intidKategori);
 
         $html = $this->renderPartial(
             "vlist_caribarang",
@@ -36,5 +38,104 @@ class KonsumenController extends \yii\web\Controller
             );
 
     }
+
+    // Mengambil daftar kategori berdasarkan idmerk yang dipilih
+    public function actionGetFilterKategori()
+    {
+        $idmerk = Yii::$app->request->get("idmerk");
+
+        // cara 1:
+        // 2 tahap. tahap 1 : ambil daftar barang; tahap 2: ambil daftar kategori
+
+        $listKategori = $this->CaraSatu($idmerk);
+
+        // cara 2:
+        // 1 tahap. 1 sql statement untuk mengambil daftar kategori
+
+        // $listKategori = $this->CaraDua($idmerk);
+
+        return Json::encode(
+            array(
+                "listKategori" => $listKategori,
+            )
+            );
+    }
+
+    private function CaraSatu($idmerk)
+    {
+        $listBarang = Yii::$app->db->createCommand("
+            select
+            *
+            from
+                barang
+            where
+                idmerk = :idmerk
+        ",
+        array(
+            ":idmerk" => $idmerk
+        ))
+            ->queryAll();
+
+        $hasil = array();
+        foreach($listBarang as $itemBarang)
+        {
+            $idKategori = $itemBarang['idKategori'];
+
+            $dataKategori = Kategori::findOne($idKategori);
+
+            $hasil [$idKategori] = array(
+                "text" => $dataKategori['nama'],
+                "id" => $dataKategori['ID']
+            );
+            
+            return $hasil;
+        }
+        
+    }
+
+    //Mengambil daftar produsen. 
+    public function actionGetProdusen()
+    {
+        $list = Produsen::find()->all();
+
+        $listProdusen = array();
+        foreach ($list as $item)
+        {
+            $listProdusen[] = array(
+                "text" => $item['nama'],
+                "val" => $item['id']
+            );
+        }
+
+        return Json::encode(
+            array(
+                "listProdusen" => $listProdusen
+            )
+        );
+    }
+
+    public function actionGetFilterMerk()
+    {
+        $idprodusen = Yii::$app->request->get("idprodusen");
+
+        $listMerk = $this->ListMerk($idprodusen);
+
+        return Json::encode(
+            array(
+                "listMerk" => $listMerk,
+            )
+            );
+    }
+
+    private function ListMerk($idprodusen)
+    {
+        $list = Merk::find()->where(
+            "idprodusen= :idprodusen",
+            array(
+                ":idprodusen" => $idprodusen
+            ))
+            ->all();
+        
+        return $list;
+    }
 }
-    

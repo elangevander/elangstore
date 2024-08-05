@@ -79,7 +79,7 @@
                         </div>
                     </div>
                     <a class="nav-icon d-none d-lg-inline" href="#" data-bs-toggle="modal" data-bs-target="#templatemo_search">
-                        <i class="fa fa-fw fa-search text-dark mr-2"></i>
+                        <i class="fa fa-fw fa-search text-dark mr-2" ></i>
                     </a>
                     <a class="nav-icon position-relative text-decoration-none" href="#">
                         <i class="fa fa-fw fa-cart-arrow-down text-dark mr-1"></i>
@@ -103,6 +103,30 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div action="" method="get" class="modal-content modal-body border-0 p-0">
+                <div class="mb-1 row">
+                    <div class="input-group col">
+                        <label class="input-group-text" for="inputGroupSelect01">Produsen</label>
+                        <select class="form-select" name="cbProdusen" id="" onchange="Konsumen_CariBarang_FilterProdusenChanged();">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                    <div class="input-group col">
+                        <label class="input-group-text" for="inputGroupSelect01">Merk</label>
+                        <select class="form-select" name="cbMerk" id="" onchange="Konsumen_CariBarang_FilterMerkChanged();">
+                            <option value="">B</option>
+                            <option value="">C</option>
+                            <option value="">D</option>
+                        </select>
+                    </div>
+                    <div class="input-group col">
+                        <label class="input-group-text" for="inputGroupSelect01">Kategori</label>
+                        <select class="form-select" name="cbKategori" id="">
+                            <option value="">E</option>
+                        </select>
+                    </div>
+
+
+                </div>
                 <div class="input-group mb-2">
                     <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
                     <button type="button" class="input-group-text bg-success text-light" onclick="Konsumen_CariBarang_Submit();">
@@ -112,6 +136,7 @@
             </div>
         </div>
     </div>
+    <!-- Modal -->
 
     <div class="main-viewer">
         <?php
@@ -219,13 +244,13 @@
     <script src="assets/js/jquery-1.11.0.min.js"></script>
     <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/templatemo.js"></script>
+    <script src="assets/js/templatemo.js"></script>oke
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/jquery.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
     <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
     <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
-    
+
     <script src="js/konsumen.js"></script>
     </script>
 
