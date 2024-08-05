@@ -103,15 +103,60 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div action="" method="get" class="modal-content modal-body border-0 p-0">
-                <div class="input-group mb-2">
-                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
-                    <button type="button" class="input-group-text bg-success text-light" onclick="Konsumen_CariBarang_Submit();">
-                        <i class="fa fa-fw fa-search text-white"></i>
-                    </button>
+
+              <div class="mb-1 row">
+
+                <div class="col input-group">
+                  <label class="input-group-text" for="inputGroupSelect01">Produsen</label>
+                  <select 
+                    class="form-select mr-1" 
+                    name="cbProdusen" 
+                    id="" 
+                    onchange="Konsumen_CariBarang_FilterProdusenChanged();" 
+                  >
+                    <option value="1">ECO</option>
+                    <option value="2">Keep Cool</option>
+                    <option value="3">Fabrel</option>
+                  </select>
+
                 </div>
+                
+                <div class="col input-group ">
+                  <label class="input-group-text" for="inputGroupSelect01">Merk</label>
+                  <select 
+                    class="form-select" 
+                    name="cbMerk" id=""
+                    onchange="Konsumen_CariBarang_FilterMerkChanged();"
+                  >
+                    <option value="test">Test</option>
+                  </select>
+
+                </div>
+
+                <div class="col input-group">
+                <label class="input-group-text" for="inputGroupSelect01">Kategori</label>
+                  <select class="form-select mr-1" name="cbKategori" id="">
+                    <option value="test">Test</option>
+                  </select>
+
+                </div>
+
+                
+              </div>
+
+              <div class="input-group mb-2">
+                <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
+
+                <button type="button" class="input-group-text bg-success text-light" onclick="Konsumen_CariBarang_Submit();">
+                    <i class="fa fa-fw fa-search text-white"></i>
+                </button>
+              </div>
+                
             </div>
         </div>
     </div>
+    
+    <!-- Modal -->
 
     <div class="main-viewer">
         <?php

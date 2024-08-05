@@ -87,33 +87,39 @@ use yii\helpers\Html;
 <div class="container">
     <div class="row justify-content-md-center">
         <div class="col col-lg-12">
-            <table id="tblListBarang" class="cell-border hover compact row-border stripe order-column">
-                <thead>
-                    <th>Kategori</th>
-                    <th>Merk</th>
-                    <th>Nama</th>
-                    <th>Deskripsi</th>
-                    <th>Harga</th>
-                    <th>Stock</th>
-                    <th>Action</th>
-                </thead>
 
-                <tbody class="listBarang">
-                    <tr>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                </tbody>
+            
+
+
+            <table id="tblListBarang" class="cell-border hover compact row-border stripe order-column">
+              <thead>
+                  <th>Kategori</th>
+                  <th>Merk</th>
+                  <th>Nama</th>
+                  <th>Deskripsi</th>
+                  <th>Harga</th>
+                  <th>Stock</th>
+                  <th>Action</th>
+              </thead>
+
+              <tbody class="listBarang">
+                  <tr>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                  </tr>
+              </tbody>
 
             </table>
 
         </div>
     </div>
 </div>
+
+
 
 <script>
     function Pedagang_Barang_Submit() {

@@ -59,7 +59,7 @@ class Barang extends \yii\db\ActiveRecord
      * 
      * Pencarian menggunakan format 
      */
-    public static function Cari($strKataCari)
+    public static function Cari($strKataCari, $intIdProdusen, $intIdMerk, $intIdKategori)
     {
         // $hasil = Barang::find()
         // ->where(
@@ -73,6 +73,42 @@ class Barang extends \yii\db\ActiveRecord
         // ->orderBy("nama")
         // ->all();
 
+        $where = "";
+        $params = array();
+        if( $strKataCari )
+        {
+          $where .= "
+            (barang.nama like :filter1 OR
+            barang.deskripsi like :filter OR
+            Merk.nama like :filter2 OR
+            Kategori.nama like :filter3)
+          ";
+          $params[":filter"] = "%$strKataCari%";
+          $params[":filter1"] = "%$strKataCari%";
+          $params[":filter2"] = "%$strKataCari%";
+          $params[":filter3"] = "%$strKataCari%";
+        }
+
+        if( $intIdProdusen > -1 )
+        {
+          $where .= ($where != "" ? " AND " : "") . "Produsen.id = :filter4";
+          $params["filter4"] = $intIdProdusen;
+        }
+
+        if( $intIdMerk > -1 )
+        {
+          $where .= ($where != "" ? " AND " : "") . "Merk.id = :filter5";
+          $params["filter5"] = $intIdMerk;
+        }
+
+        if( $intIdKategori > -1 )
+        {
+          $where .= ($where != "" ? " AND " : "") . "Kategori.ID = :filter6";
+          $params["filter6"] = $intIdKategori;
+        }
+
+        $where = ($where != "" ? " where " : "") . $where;
+
         $hasil = Yii::$app->db->createCommand(
           "select
             barang.*,
@@ -82,18 +118,10 @@ class Barang extends \yii\db\ActiveRecord
             barang
             inner join Merk on Merk.id = barang.idmerk
             inner join Kategori on Kategori.ID = barang.idKategori
-          where
-            barang.nama like :filter1 OR
-            barang.deskripsi like :filter OR
-            Merk.nama like :filter2 OR
-            Kategori.nama like :filter3
+            inner join Produsen on Produsen.id = Merk.idprodusen
+          $where
           ",
-          array(
-            ":filter" => "%$strKataCari%",
-            ":filter1" => "%$strKataCari%",
-            ":filter2" => "%$strKataCari%",
-            ":filter3" => "%$strKataCari%",
-          )
+          $params
         )->queryAll();
 
         return $hasil;
