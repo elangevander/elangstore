@@ -82,7 +82,7 @@ class Barang extends \yii\db\ActiveRecord
             barang.deskripsi like :filter OR
             Merk.nama like :filter2 OR
             Kategori.nama like :filter3)
-          ";
+          "; 
           $params[":filter"] = "%$strKataCari%";
           $params[":filter1"] = "%$strKataCari%";
           $params[":filter2"] = "%$strKataCari%";
@@ -119,7 +119,7 @@ class Barang extends \yii\db\ActiveRecord
             inner join Merk on Merk.id = barang.idmerk
             inner join Kategori on Kategori.ID = barang.idKategori
             inner join Produsen on Produsen.id = Merk.idprodusen
-          $where
+          $where            
           ",
           $params
         )->queryAll();
