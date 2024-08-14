@@ -5,6 +5,7 @@ use Yii;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\Response;
+use yii\web\UploadedFile;
 use yii\web\Cookie;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
@@ -21,6 +22,7 @@ use yii\db\ActiveRecord;
 use app\models\Barang;
 use app\models\Merk;
 use app\models\Produsen;
+// use GuzzleHttp\Psr7\UploadedFile;
 use mysqli_sql_exception;
 
 use function Psy\debug;
@@ -220,6 +222,14 @@ class SiteController extends Controller
     {
         $command = Yii::$app->request->get("command");
 
+        if( ($command == "") == true )
+        {
+          $command = Yii::$app->request->post("command");
+        }
+
+        Yii::info(
+          "command = $command"
+        );
 
         if(is_null($command) == true)
         {
@@ -286,10 +296,12 @@ class SiteController extends Controller
 
     private function BarangAdd()
     {
-        $data = Yii::$app->request->get("data");
+        $data = Yii::$app->request->post("data");
 
         if($data['idbarang'] == -1) 
         {
+            $gambar = UploadedFile::getInstanceByName("gambar");
+
             $barang = new Barang();
             $barang['idKategori'] = $data['idkategori'];
             $barang['idmerk'] = $data['idmerk'];
@@ -297,8 +309,23 @@ class SiteController extends Controller
             $barang['deskripsi'] = $data['deskripsi'];
             $barang['harga'] = $data['harga'];
             $barang['stock'] = $data['stock'];
+            $barang['image_name'] = $gambar->name;
     
             $barang->save();
+
+            $path = 
+              Yii::$app->basePath . DIRECTORY_SEPARATOR . 
+              "web" . DIRECTORY_SEPARATOR .
+              "images" . DIRECTORY_SEPARATOR . 
+              "products" . DIRECTORY_SEPARATOR;
+
+            $file_name = $gambar->name;
+
+            $gambar->saveAs(
+              $path . $file_name
+            );
+
+
             return "ok";
             
         }
@@ -388,12 +415,12 @@ class SiteController extends Controller
         $listBarang = Yii::$app->db->createCommand(
             "select
                 barang.*,
-                kategori.nama as nama_kategori,
-                merk.nama as nama_merk
+                Kategori.nama as nama_kategori,
+                Merk.nama as nama_merk
             from
                 barang
-                inner join kategori on barang.idKategori = kategori.ID
-                inner join merk on barang.idmerk = merk.id",
+                inner join Kategori on barang.idKategori = Kategori.ID
+                inner join Merk on barang.idmerk = Merk.id",
             array(              
             )            
         )

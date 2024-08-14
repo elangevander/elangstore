@@ -14,6 +14,7 @@ use Yii;
  * @property int $harga
  * @property int $stock
  * @property int $idmerk
+ * @property string $image_name
  */
 class Barang extends \yii\db\ActiveRecord
 {
@@ -34,7 +35,7 @@ class Barang extends \yii\db\ActiveRecord
             [['nama', 'deskripsi', 'idKategori', 'harga', 'stock', 'idmerk'], 'required'],
             [['idKategori', 'harga', 'stock', 'idmerk'], 'integer'],
             [['nama'], 'string', 'max' => 100],
-            [['deskripsi'], 'string', 'max' => 500],
+            [['deskripsi', 'image_name'], 'string', 'max' => 500],
         ];
     }
 
