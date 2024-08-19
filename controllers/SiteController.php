@@ -5,6 +5,7 @@ use Yii;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\Response;
+use yii\web\UploadedFile;
 use yii\web\Cookie;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
@@ -220,6 +221,11 @@ class SiteController extends Controller
     {
         $command = Yii::$app->request->get("command");
 
+        if( ($command == "") == true )
+        {
+            $command = Yii::$app->request->post("command");
+        }
+
 
         if(is_null($command) == true)
         {
@@ -286,10 +292,12 @@ class SiteController extends Controller
 
     private function BarangAdd()
     {
-        $data = Yii::$app->request->get("data");
+        $data = Yii::$app->request->post("data");
 
         if($data['idbarang'] == -1) 
         {
+            $gambar = UploadedFile::getInstanceByName("gambar");
+
             $barang = new Barang();
             $barang['idKategori'] = $data['idkategori'];
             $barang['idmerk'] = $data['idmerk'];
@@ -297,8 +305,23 @@ class SiteController extends Controller
             $barang['deskripsi'] = $data['deskripsi'];
             $barang['harga'] = $data['harga'];
             $barang['stock'] = $data['stock'];
+            $barang['image_name'] = $gambar->name;
     
             $barang->save();
+
+            
+
+            $path = Yii::$app->basePath . DIRECTORY_SEPARATOR . 
+            "web" . DIRECTORY_SEPARATOR . 
+            "images" . DIRECTORY_SEPARATOR . 
+            "products" . DIRECTORY_SEPARATOR;
+
+            $file_name = $gambar->name;
+
+            $gambar->saveAs(
+                $path . $file_name
+            );
+
             return "ok";
             
         }
