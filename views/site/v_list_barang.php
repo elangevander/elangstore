@@ -87,6 +87,12 @@ use yii\helpers\Html;
                     </div>
 
 
+                    <div class="mb-3">
+                        <label class="form-label" for="">Gambar</label>
+                        <input class="form-control" type="file" name="fileGambar">
+                    </div>
+
+
                     <input class="btn-success" type="button" onclick="Pedagang_Barang_Submit()" value="Submit Barang">
                 </div>
             </div>
@@ -134,18 +140,18 @@ use yii\helpers\Html;
             dataForm.append("data[idbarang]", $("input[name='idbarang']").val());
             dataForm.append("data[idkategori]", $("select[name='cbKategori'] :selected").val());
             dataForm.append("data[idmerk]", $("select[name='cbMerek'] :selected").val());
-            dataForm.append("data[nama]", $("input[name='edNamaBarang'] ").val());
-            dataForm.append("data[deskripsi]", $("textarea[name='edDeskripsi'] ").val());
-            dataForm.append("data[harga]", $("input[name='edHarga'] ").val());
-            dataForm.append("data[stock]", $("input[name='edStock'] ").val());
+            dataForm.append("data[nama]", $("input[name='edNamaBarang']").val());
+            dataForm.append("data[deskripsi]", $("textarea[name='edDeskripsi']").val());
+            dataForm.append("data[harga]", $("input[name='edHarga']").val());
+            dataForm.append("data[stock]", $("input[name='edStock']").val());
 
-            dataForm.append("gambar", $("input[name='fileGambar'] ")[0].files[0]);
+            dataForm.append("gambar", $("input[name='fileGambar']")[0].files[0]);
 
             dataForm.append("_csrf", $("input[name='csrf']").val());
             // dataForm.append("r", "site/pedagang");
             dataForm.append("command", "barangadd");
 
-            debugger;
+            // debugger;
 
             $.ajax({
                 url: 'index.php?r=site/pedagang',
@@ -213,11 +219,10 @@ use yii\helpers\Html;
 
                             var column = $("<td>");
                             var img = $("<IMG>")
-                              .attr("src", "images/products/" + value.image_name)
-                              .attr("width", "250px");
-
-                            $(img).appendTo(column)
-                            $(column).appendTo(row);
+                                .attr("src", "images/products/" + value.image_name)
+                                .attr("width", '250px')
+                            $(img).appendTo(column);
+                            $(column).appendTo(row)
 
                             var column = $("<td>");
                             // Edit

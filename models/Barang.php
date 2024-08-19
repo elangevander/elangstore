@@ -52,6 +52,7 @@ class Barang extends \yii\db\ActiveRecord
             'harga' => 'Harga',
             'stock' => 'Stock',
             'idmerk' => 'Idmerk',
+            // 'image_name' => 'image_name',
         ];
     }
 
