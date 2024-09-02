@@ -6,7 +6,7 @@
             <?php
               foreach ($listResult as $itemresult) {
 
-                $strImage = "assets/img/shop_03.jpg";
+                $strImage = "images/products/" . $itemresult['image_name'];
                 $strNamaBarang = $itemresult['nama'];
                 $strMerk = $itemresult['nama_merk'];
                 $strKategori = $itemresult['nama_kategori'];
@@ -20,7 +20,15 @@
                         <img class='card-img rounded-0 img-fluid' src='$strImage'>
                         <div class='card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center'>
                           <ul class='list-unstyled'>
-                            <li><a class='btn btn-success text-white' href='shop-single.html'><i class='far fa-heart'></i></a></li>
+                            <li>
+                              <a 
+                                class='btn btn-success text-white' 
+                                href='#' 
+                                onclick='event.preventDefault; Konsumen_WishList( {$itemresult['ID']} );'
+                              >
+                                <i class='far fa-heart'></i>
+                              </a>
+                            </li>
                             <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='far fa-eye'></i></a></li>
                             <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='fas fa-cart-plus'></i></a></li>
                           </ul>

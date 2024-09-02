@@ -142,4 +142,27 @@ class KonsumenController extends \yii\web\Controller
 
     return $list;
   }
+
+  // Menambahkan suatu barang ke dalam Wish List konsumen.
+  public function actionWishList()
+  {
+    $cookie = Yii::$app->request->cookies["idkonsumen"];
+    
+    $validwish = true;
+
+    if( is_null($cookie) == false )
+    {
+
+    }
+    else
+    {
+      $validwish = false;
+    }
+
+    return Json::encode(
+      array(
+        "validwish" => $validwish,
+      )
+    );
+  }
 }
