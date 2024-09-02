@@ -83,15 +83,9 @@ use yii\helpers\Html;
 
                     <div class="mb-3">
                         <label class="form-label" for="">Gambar</label>
+                        <img class="gambar" scr="" width="400px">
                         <input class="form-control" type="file" name="fileGambar">
                     </div>
-
-
-                    <div class="mb-3">
-                        <label class="form-label" for="">Gambar</label>
-                        <input class="form-control" type="file" name="fileGambar">
-                    </div>
-
 
                     <input class="btn-success" type="button" onclick="Pedagang_Barang_Submit()" value="Submit Barang">
                 </div>
@@ -285,6 +279,8 @@ use yii\helpers\Html;
                     $("#frmBarang textarea[name='edDeskripsi']").val(data.dataBarang.deskripsi);
                     $("#frmBarang input[name='edStock']").val(data.dataBarang.stock);
                     $("#frmBarang input[name='edHarga']").val(data.dataBarang.harga);
+
+                    $("#frmBarang .gambar").attr("src", "images/products/" + data.dataBarang.image_name);
                 }
             });
         }

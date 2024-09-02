@@ -130,7 +130,11 @@ class SiteController extends Controller
 
             if($test['TipeUser'] == 1) 
             {
-
+                return Yii::$app->getresponse()->redirect(
+                    array(
+                        'konsumen/open-list-barang'
+                    )
+                    );
             }
 
             if($test['TipeUser'] == 2) 
@@ -331,6 +335,8 @@ class SiteController extends Controller
         }
         else
         {
+            $gambar = UploadedFile::getInstanceByName("gambar");
+
             $barang = Barang::findOne($data['idbarang']);
             
             $barang['idKategori'] = $data['idkategori'];
@@ -339,8 +345,23 @@ class SiteController extends Controller
             $barang['deskripsi'] = $data['deskripsi'];
             $barang['harga'] = $data['harga'];
             $barang['stock'] = $data['stock'];
+            $barang['image_name'] = $gambar->name;
 
             $barang->save();
+
+            $barang->save();
+
+            $path = 
+              Yii::$app->basePath . DIRECTORY_SEPARATOR . 
+              "web" . DIRECTORY_SEPARATOR .
+              "images" . DIRECTORY_SEPARATOR . 
+              "products" . DIRECTORY_SEPARATOR;
+
+            $file_name = $gambar->name;
+
+            $gambar->saveAs(
+              $path . $file_name
+            );
             
             return "ok";
         }

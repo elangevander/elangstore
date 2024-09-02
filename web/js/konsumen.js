@@ -143,3 +143,56 @@ function Konsumen_CariBarang_FilterProdusenChanged()
     }
   });
 }
+
+function Konsumen_WishList(idbarang)
+{
+  var data = {
+    r: 'konsumen/wish-list',
+    idbarang: idbarang,
+  };
+
+  $.ajax({
+    url: 'index.php',
+    data: data,
+    processData: true,
+    dataType: 'json',
+    eror: function()
+    {
+
+    },
+    success: function(data)
+    {
+      if(data.validwish == true)
+      {
+        alert("Berhasil ditambahkan ke WishList")
+      }
+      else
+      {
+        alert("Konsumen harus login sebelum dapat menambahkan Wish List. ")
+      }
+    }
+  });
+}
+
+function Konsumen_Open_WishList()
+{
+  var data = {
+    r: 'konsumen/konsumen',
+    command: "openwishlist",
+    };
+
+  $.ajax({
+    url: 'index.php',
+    data: data,
+    processData: true,
+    dataType: 'json',
+    eror: function()
+    {
+      
+    },
+    success: function(data)
+    {
+      $(".main-viewer").html(data.html);
+    }
+  });
+}
