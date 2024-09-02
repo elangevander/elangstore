@@ -142,4 +142,36 @@ function Konsumen_CariBarang_FilterProdusenChanged()
       );
     }
   });
+
+
+}
+
+function Konsumen_WishList(idbarang)
+{
+  var data = {
+    r: 'konsumen/wish-list',
+    idbarang: idbarang,
+  };
+
+  $.ajax({
+    url: 'index.php',
+    data: data,
+    processData: true,
+    dataType: 'json',
+    eror: function()
+    {
+
+    },
+    success: function(data)
+    {
+      if(data.validwish == true)
+      {
+
+      }
+      else
+      {
+        alert("Konsumen harus login sebelum dapat menambahkan Wish List.");
+      }
+    }
+  });
 }
