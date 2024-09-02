@@ -143,16 +143,16 @@ class KonsumenController extends \yii\web\Controller
     return $list;
   }
 
-  // Menambahkan suatu barang ke dalam Wish List konsumen.
+  //Menambahkan suatu barang ke dalam Wish List Kosumen. 
   public function actionWishList()
   {
-    $cookie = Yii::$app->request->cookies["idkonsumen"];
-    
-    $validwish = true;
+    $cookie = Yii::$app->request->cookies["idUser"];
+
+    $validwish = null;
 
     if( is_null($cookie) == false )
     {
-
+      $validwish = true;
     }
     else
     {
@@ -163,6 +163,61 @@ class KonsumenController extends \yii\web\Controller
       array(
         "validwish" => $validwish,
       )
-    );
+      );
   }
+
+
+  public function actionKonsumen()
+  {
+    $command = Yii::$app->request->get("command");
+
+    if( ($command == "") == true )
+    {
+      $command = Yii::$app->request->post("command");
+    }
+
+    Yii::info(
+      "command = $command"
+    );
+
+    if($command == "openwishlist")
+    {
+      $html = $this->OpenWishList();
+
+      return Json::encode(
+        array(
+            'html'=> $html,
+        )
+    );
+
+    }
+  }
+  private function OpenWishList()
+  {
+    return $this->renderPartial(
+      'v_list_wishlist',
+      array(
+        "status" => "ok"
+      )
+  );
+  }
+
+  public function actionOpenListBarang()
+  {
+
+    $listBarang = Barang::find()->all();
+
+    $this->layout = "v_list_barang_konsumen";
+    
+
+    return $this->renderPartial(
+      'v_list_barang_konsumen',
+      array(
+        "status" => "ok",
+        "listBarang" => $listBarang,
+        
+      )
+      );
+  }
+
 }

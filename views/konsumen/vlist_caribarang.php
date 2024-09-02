@@ -12,6 +12,7 @@
                 $strKategori = $itemresult['nama_kategori'];
                 $strProdusen = "nama produsen";
                 $strHarga = "123";
+                // $intID = $itemresult['ID'];
 
                 echo "
                   <div class='col-md-4 gridItemBarang'>
@@ -21,12 +22,11 @@
                         <div class='card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center'>
                           <ul class='list-unstyled'>
                             <li>
-                              <a 
-                                class='btn btn-success text-white' 
-                                href='#' 
-                                onclick='event.preventDefault; Konsumen_WishList( {$itemresult['ID']} );'
-                              >
-                                <i class='far fa-heart'></i>
+                            <a 
+                              class='btn btn-success text-white' 
+                              href='#' 
+                              onclick='event.preventDefault; Konsumen_WishList({$itemresult['ID']});'>
+                              <i class='far fa-heart'></i>
                               </a>
                             </li>
                             <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='far fa-eye'></i></a></li>

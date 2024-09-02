@@ -130,7 +130,11 @@ class SiteController extends Controller
 
             if($test['TipeUser'] == 1) 
             {
-
+                return Yii::$app->getresponse()->redirect(
+                    array(
+                        'konsumen/open-list-barang'
+                    )
+                    );
             }
 
             if($test['TipeUser'] == 2) 
@@ -342,6 +346,8 @@ class SiteController extends Controller
             $barang['harga'] = $data['harga'];
             $barang['stock'] = $data['stock'];
             $barang['image_name'] = $gambar->name;
+
+            $barang->save();
 
             $barang->save();
 

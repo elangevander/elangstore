@@ -83,10 +83,9 @@ use yii\helpers\Html;
 
                     <div class="mb-3">
                         <label class="form-label" for="">Gambar</label>
-                        <img class="gambar" src="" width="400px">
+                        <img class="gambar" scr="" width="400px">
                         <input class="form-control" type="file" name="fileGambar">
                     </div>
-
 
                     <input class="btn-success" type="button" onclick="Pedagang_Barang_Submit()" value="Submit Barang">
                 </div>
