@@ -100,11 +100,12 @@
                         <div class='card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center'>
                           <ul class='list-unstyled'>
                             <li>
-                            <a 
-                              class='btn btn-success text-white' 
-                              href='#' 
-                              onclick='event.preventDefault; Konsumen_WishList({$itemresult['ID']});'>
-                              <i class='far fa-heart'></i>
+                              <a 
+                                class='btn btn-success text-white' 
+                                href='#' 
+                                onclick='event.preventDefault; Konsumen_WishList({$itemresult['ID']}, event);'
+                              >
+                                <i class='far fa-heart'></i>
                               </a>
                             </li>
                             <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='far fa-eye'></i></a></li>

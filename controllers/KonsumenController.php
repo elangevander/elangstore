@@ -159,6 +159,7 @@ class KonsumenController extends \yii\web\Controller
     if( is_null($cookie) == false )
     {
       $validwish = true;
+      $isAdd = true;
       $idUser = $cookie->value;
 
       $test = Wishlist::find()->where(['idPelanggan' => $idUser, 'idBarang' => $idbarang])->one();
@@ -169,10 +170,14 @@ class KonsumenController extends \yii\web\Controller
         $wishlist['idPelanggan'] = $idUser;
         $wishlist['idBarang'] = $idbarang;
         $wishlist->save();
+
+        $isAdd = true;
       }
       else
       {
         Wishlist::deleteAll(['idPelanggan' => $idUser, 'idBarang' => $idbarang]);
+
+        $isAdd = false;
       }
 
       // if(isNull($listWishlist = Wishlist::find()->all()) == true)
@@ -236,7 +241,7 @@ class KonsumenController extends \yii\web\Controller
     return Json::encode(
       array(
         "validwish" => $validwish,
-        
+        "isAdd" => $isAdd,
       )
       );
   }
