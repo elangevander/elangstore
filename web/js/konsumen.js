@@ -144,8 +144,10 @@ function Konsumen_CariBarang_FilterProdusenChanged()
   });
 }
 
-function Konsumen_WishList(idbarang)
+function Konsumen_WishList(idbarang, event)
 {
+  var parent = event.target;
+
   var data = {
     r: 'konsumen/wish-list',
     idbarang: idbarang,
@@ -164,6 +166,21 @@ function Konsumen_WishList(idbarang)
     {
       if(data.validwish == true)
       {
+        var iconHeart = $(parent);
+
+        if(data.isAdd == true)
+        {
+          
+          // set icon class to fas fa-heart
+
+          $(iconHeart).removeClass("far").addClass("fas");
+        }
+        else
+        {
+          // set icon clas to far fa-heart
+          $(iconHeart).removeClass("fas").addClass("far");
+        }
+
         alert("Berhasil ditambahkan ke WishList")
       }
       else
