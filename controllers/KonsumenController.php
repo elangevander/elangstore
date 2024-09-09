@@ -3,11 +3,17 @@
 namespace app\controllers;
 
 use Yii;
+use yii\db\BaseActiveRecord;
+use yii\db\ActiveRecord;
 use yii\helpers\Json;
+use yii\web\Cookie;
 use app\models\Barang;
 use app\models\Kategori;
 use app\models\Produsen;
 use app\models\Merk;
+use app\models\Wishlist;
+
+use function PHPUnit\Framework\isNull;
 
 class KonsumenController extends \yii\web\Controller
 {
@@ -144,7 +150,7 @@ class KonsumenController extends \yii\web\Controller
   }
 
   //Menambahkan suatu barang ke dalam Wish List Kosumen. 
-  public function actionWishList()
+  public function actionWishList($idbarang)
   {
     $cookie = Yii::$app->request->cookies["idUser"];
 
@@ -153,7 +159,75 @@ class KonsumenController extends \yii\web\Controller
     if( is_null($cookie) == false )
     {
       $validwish = true;
-    }
+      $idUser = $cookie->value;
+
+      $test = Wishlist::find()->where(['idPelanggan' => $idUser, 'idBarang' => $idbarang])->one();
+
+      if($test == false)
+      {
+        $wishlist = new Wishlist();
+        $wishlist['idPelanggan'] = $idUser;
+        $wishlist['idBarang'] = $idbarang;
+        $wishlist->save();
+      }
+      else
+      {
+        Wishlist::deleteAll(['idPelanggan' => $idUser, 'idBarang' => $idbarang]);
+      }
+
+      // if(isNull($listWishlist = Wishlist::find()->all()) == true)
+      // {
+      //   $wishlist = new Wishlist;
+      //   $wishlist['idPelanggan'] = $idUser;
+      //   $wishlist['idBarang'] = $idbarang;
+      //   $wishlist->save();
+
+        
+      // }
+      // else
+      // {
+      //   $listWishlist = Wishlist::find()->all();
+
+      //   foreach($listWishlist as $item)
+      //   {
+      //     $UserId = $item['idPelanggan'];
+      //     $BarangId = $item['idBarang'];
+      //     if($UserId == $idUser && $BarangId == $idbarang)
+      //     {
+      //       // $barang = Wishlist::find()->where(['idPelanggan' => $idUser, 'idBarang' => $idbarang])->one();
+      //       // $barang->delete();
+  
+      //       Wishlist::deleteAll(['idPelanggan' => $idUser, 'idBarang' => $idbarang]);
+            
+  
+            
+            
+      //     }else
+      //     {
+      //       $wishlist = new Wishlist;
+      //       $wishlist['idPelanggan'] = $idUser;
+      //       $wishlist['idBarang'] = $idbarang;
+      //       $wishlist->save();       
+      //     }
+      //   }
+        
+
+
+      // }
+
+
+
+
+      // foreach($listWishlist as $item)
+      // {
+      //   $wishlist = array(
+      //     $item['idPelanggan'] => $item['idBarang'],
+          
+      //   );
+
+        // if($wishlist)
+        // {}
+    }      
     else
     {
       $validwish = false;
@@ -162,6 +236,7 @@ class KonsumenController extends \yii\web\Controller
     return Json::encode(
       array(
         "validwish" => $validwish,
+        
       )
       );
   }
