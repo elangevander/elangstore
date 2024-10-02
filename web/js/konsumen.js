@@ -146,7 +146,8 @@ function Konsumen_CariBarang_FilterProdusenChanged()
 
 function Konsumen_WishList(idbarang, event)
 {
-  var parent = event.target;
+  var parent = $(event.target).parents("li")[0];
+  debugger;
 
   var data = {
     r: 'konsumen/wish-list',
@@ -166,7 +167,8 @@ function Konsumen_WishList(idbarang, event)
     {
       if(data.validwish == true)
       {
-        var iconHeart = $(parent);
+        var iconHeart = $(parent).find("i.fa-heart");
+        debugger;
 
         if(data.isAdd == true)
         {
@@ -196,6 +198,29 @@ function Konsumen_Open_WishList()
   var data = {
     r: 'konsumen/konsumen',
     command: "openwishlist",
+    };
+
+  $.ajax({
+    url: 'index.php',
+    data: data,
+    processData: true,
+    dataType: 'json',
+    eror: function()
+    {
+      
+    },
+    success: function(data)
+    {
+      $(".main-viewer").html(data.html);
+    }
+  });
+}
+
+function  WishList_View()
+{
+  var data = {
+    r: 'konsumen/konsumen',
+    command: "openwishlistview",
     };
 
   $.ajax({

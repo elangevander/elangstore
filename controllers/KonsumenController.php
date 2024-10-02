@@ -242,6 +242,7 @@ class KonsumenController extends \yii\web\Controller
       array(
         "validwish" => $validwish,
         "isAdd" => $isAdd,
+        
       )
       );
   }
@@ -271,11 +272,33 @@ class KonsumenController extends \yii\web\Controller
     );
 
     }
+
+    if($command == "openwishlistview")
+    {
+      $html = $this->OpenWishListView();
+
+      return Json::encode(
+        array(
+            'html'=> $html,
+        )
+    );
+
+    }
   }
   private function OpenWishList()
   {
     return $this->renderPartial(
       'v_list_wishlist',
+      array(
+        "status" => "ok"
+      )
+  );
+  }
+
+  private function OpenWishListView()
+  {
+    return $this->renderPartial(
+      'v_list_wishlist_view',
       array(
         "status" => "ok"
       )
