@@ -234,7 +234,8 @@ function  WishList_View()
     },
     success: function(data)
     {
-      $(".main-viewer").html(data.html);
+      debugger;
+      $(".Konsumen_Main_View").html(data.html);
     }
   });
 }
