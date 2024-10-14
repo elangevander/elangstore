@@ -297,23 +297,31 @@ class KonsumenController extends \yii\web\Controller
 
   private function OpenWishListView()
   {
+    $cookies = Yii::$app->request->cookies["idUser"];
+    $idUser = $cookies->value;
+
+    $listWishList = Wishlist::find()->where(['idPelanggan' => $idUser])->all();
+
     return $this->renderPartial(
       'v_list_wishlist_view',
       array(
-        "status" => "ok"
+        "status" => "ok",
+        "listWishList" => $listWishList,
       )
   );
   }
 
   public function actionOpenListBarang()
   {
+    
+
 
     $listBarang = Barang::find()->all();
 
-    $this->layout = "v_list_barang_konsumen";
+    $this->layout = 'layout-zay-konsumen';
     
 
-    return $this->renderPartial(
+    return $this->render(
       'v_list_barang_konsumen',
       array(
         "status" => "ok",
