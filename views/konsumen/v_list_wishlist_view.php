@@ -6,9 +6,10 @@
           <marquee>WishList!</marquee>
         </h1>
       </div>
-      <form action="" method="">
+      <form action="index.php?r=konsumen/cari-wishlist" method="POST">
+      <input type="hidden" name="_csrf" value="<?=Yii::$app->request->getCsrfToken()?>" />
         <div class="input-group">
-            <input type="text" class="form-control" id="inputMobileSearch" placeholder="Search ...">
+            <input type="text" class="form-control" name="keywishlist" placeholder="Search ...">
             <button class="btn-success" type="submit" name="wishlist">Find!</button>
         </div>
       </form>
@@ -18,11 +19,10 @@
 
         use app\models\Wishlist;
         use app\models\Barang;
+        use yii\helpers\Html;
 
         $cookies = Yii::$app->request->cookies["idUser"];
         $idUser = $cookies->value;
-
-
 
         if (is_null($listWishList) == true) {
           echo "

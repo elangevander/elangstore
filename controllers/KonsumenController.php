@@ -45,6 +45,24 @@ class KonsumenController extends \yii\web\Controller
     );
   }
 
+  public function actionCariWishlist()
+  {
+    $strSearchKeyword = Yii::$app->request->get("keywishlist");
+
+    $intIdUser = Yii::$app->request->cookies["idUser"]->value;
+
+    $hasilPencarian = Wishlist::Cari($strSearchKeyword, $intIdUser);
+
+    $this->layout = 'layout-zay-konsumen';
+
+    return $this->render(
+      "vlist_cariwishlist",
+      array(
+        "listResult" => $hasilPencarian
+      )
+    );
+  }
+
   private function CaraDua($idmerk)
   {
   }
