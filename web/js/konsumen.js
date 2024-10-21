@@ -239,3 +239,44 @@ function  WishList_View()
     }
   });
 }
+
+function Wishlist_Check(idbarang)
+{
+  $( function() {
+    var data = {
+      r: 'konsumen/wishlist-delete',
+      idbarang: idbarang,
+    };
+
+    $( ".dialog-confirm" ).dialog({
+      resizable: false,
+      height: "auto",
+      width: 400,
+      modal: true,
+      buttons: {
+        "Yes!": function() {
+          $.ajax({
+            url: 'index.php',
+            data: data,
+            processData: true,
+            dataType: 'json', 
+            eror: function()
+            {
+              alert("Gagal")
+            },
+            success: function()
+            {
+              alert("Berhail")
+            }
+          });
+          $( this ).dialog( "close" );
+        },
+        "Cancel": function() {
+          $( this ).dialog( "close" );
+        }
+      }
+    });
+    $(".dialog-confirm").dialog();
+  } );
+  
+}

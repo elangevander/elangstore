@@ -7,10 +7,10 @@
         </h1>
       </div>
       <form action="index.php?r=konsumen/cari-wishlist" method="POST">
-      <input type="hidden" name="_csrf" value="<?=Yii::$app->request->getCsrfToken()?>" />
+        <input type="hidden" name="_csrf" value="<?= Yii::$app->request->getCsrfToken() ?>" />
         <div class="input-group">
-            <input type="text" class="form-control" name="keywishlist" placeholder="Search ...">
-            <button class="btn-success" type="submit" name="wishlist">Find!</button>
+          <input type="text" class="form-control" name="keywishlist" placeholder="Search ...">
+          <button class="btn-success" type="submit" name="wishlist">Find!</button>
         </div>
       </form>
       <br>
@@ -53,6 +53,13 @@
                             <img class='card-img rounded-0 img-fluid' src='$strImage'>
                             <div class='card-img-overlay rounded-0 product-overlay d-flex align-items-center justify-content-center'>
                               <ul class='list-unstyled'>
+                                <li>
+                                  <a
+                                    class='btn btn-success text-white' 
+                                    onclick='event.preventDefault; Wishlist_Check({$intID});'>
+                                    <i class='fas fa-heart'></i>
+                                  </a>
+                                </li>
                                 <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='far fa-eye'></i></a></li>
                                 <li><a class='btn btn-success text-white mt-2' href='shop-single.html'><i class='fas fa-cart-plus'></i></a></li>
                               </ul>
@@ -88,6 +95,18 @@
         }
         ?>
       </div>
+      <div class="dialog-confirm" title="Delete this items?">
+        <p>
+          <span class="ui-icon ui-icon-alert" style="float:left; margin:12px 12px 20px 0;"></span>
+            These items will be permanently deleted and cannot be recovered. Are you sure?
+        </p>
+      </div>
+      </div>
     </div>
   </div>
 </div>
+<script src="js/konsumen.js"></script>
+
+<script>
+  $(".dialog-confirm").hide();
+</script>

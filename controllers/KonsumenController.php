@@ -47,7 +47,7 @@ class KonsumenController extends \yii\web\Controller
 
   public function actionCariWishlist()
   {
-    $strSearchKeyword = Yii::$app->request->get("keywishlist");
+    $strSearchKeyword = Yii::$app->request->post("keywishlist");
 
     $intIdUser = Yii::$app->request->cookies["idUser"]->value;
 
@@ -165,6 +165,14 @@ class KonsumenController extends \yii\web\Controller
       ->all();
 
     return $list;
+  }
+  public function actionWishlistDelete($idbarang)
+  {
+    $idUser = Yii::$app->request->cookies["idUser"]->value;
+
+    Wishlist::deleteAll(['idPelanggan' => $idUser, 'idBarang' => $idbarang]);
+
+
   }
 
   //Menambahkan suatu barang ke dalam Wish List Kosumen. 
@@ -332,8 +340,6 @@ class KonsumenController extends \yii\web\Controller
   public function actionOpenListBarang()
   {
     
-
-
     $listBarang = Barang::find()->all();
 
     $this->layout = 'layout-zay-konsumen';
@@ -348,5 +354,6 @@ class KonsumenController extends \yii\web\Controller
       )
       );
   }
+
 
 }

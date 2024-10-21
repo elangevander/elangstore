@@ -61,7 +61,7 @@ class Wishlist extends \yii\db\ActiveRecord
             $params = array();
             if ($strKeywoard) {
                 $where .= "
-                    wishlist.iduser = :idkonsumen AND
+                    wishlist.idPelanggan = :idkonsumen AND
                     (
                         barang.nama like :filter1 OR
                         barang.deskripsi like :filter OR
@@ -73,6 +73,7 @@ class Wishlist extends \yii\db\ActiveRecord
                 $params[":filter1"] = "%$strKeywoard%";
                 $params[":filter2"] = "%$strKeywoard%";
                 $params[":filter3"] = "%$strKeywoard%";
+                $params[":idkonsumen"] = $intIdKosumen;
             }
 
 
